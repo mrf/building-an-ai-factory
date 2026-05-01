@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Building an AI Factory: Stanford WebCamp 2026</title>
+
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/moon.css" id="theme">
+
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+
+		<style>
+			.reveal section img {
+				background: none;
+				border: none;
+				box-shadow: none;
+			}
+			.reveal img.screenshot {
+				max-height: 60vh;
+				width: auto;
+				border-radius: 6px;
+				box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+			}
+			.reveal img.screenshot.tall {
+				max-height: 70vh;
+			}
+			.reveal blockquote {
+				font-style: italic;
+				border-left: 4px solid #eb5e28;
+				padding-left: 1em;
+				width: 90%;
+			}
+			.reveal .small {
+				font-size: 0.65em;
+			}
+			.reveal .smaller {
+				font-size: 0.8em;
+			}
+			.reveal .highlight {
+				color: #eb5e28;
+			}
+			.reveal .punchline {
+				color: #eb5e28;
+				font-size: 1.05em;
+				font-weight: 600;
+				line-height: 1.3;
+				margin-top: 0.6em;
+			}
+			.reveal .muted {
+				color: #93a1a1;
+			}
+			.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+				text-transform: none;
+				letter-spacing: normal;
+			}
+			.reveal pre code {
+				max-height: 500px;
+			}
+			.reveal ul.tight li,
+			.reveal ol.tight li {
+				margin-top: 0.2em;
+				margin-bottom: 0.2em;
+			}
+			.reveal .footnote {
+				font-size: 0.5em;
+				color: #93a1a1;
+				margin-top: 1em;
+			}
+			.reveal .two-col {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1.5em;
+				text-align: left;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+
+				<!-- Title -->
+				<section>
+					<h2>Building an AI Factory</h2>
+					<p class="smaller muted">Beyond the laptop, beyond the subscription</p>
+					<p class="small">Stanford WebCamp 2026 &middot; May 1, 2026</p>
+				</section>
+
+				<!-- Opening Hook -->
+				<section>
+					<section>
+						<h2>AI coding was working pretty well<br>six months ago.</h2>
+						<p class="punchline">Why does the industry act like<br>you need the newest model<br>for every problem?</p>
+					</section>
+					<section>
+						<h2>Stop chasing the model.</h2>
+						<p class="punchline">Engineer around the one you have.</p>
+					</section>
+				</section>
+
+				<!-- The Problem -->
+				<section>
+					<h3>One developer.<br>One laptop.<br>One subscription.</h3>
+					<p class="punchline">A ceiling, not a strategy.</p>
+				</section>
+
+				<!-- The Factory Model -->
+				<section>
+					<h3>The Factory Model</h3>
+					<ul class="tight">
+						<li class="fragment">Agents off the laptop</li>
+						<li class="fragment">CI/CD as orchestrator</li>
+						<li class="fragment">Event-driven gates</li>
+					</ul>
+				</section>
+
+				<!-- Forge: Case Study -->
+				<section>
+					<section>
+						<h2>Forge</h2>
+						<p class="smaller muted">A factory in a CLI</p>
+						<img src="images/forge-pipeline-complete.png" class="screenshot" alt="Forge pipeline complete: 6 stages done, 44 files generated">
+					</section>
+
+					<section>
+						<h3>YAML in. Production code out.</h3>
+						<p class="smaller muted">Go service &middot; tests &middot; Terraform &middot; K8s/KRO &middot; CI &middot; docs</p>
+					</section>
+
+					<section>
+						<h3>Plain English in.</h3>
+						<img src="images/forge-new-prompt.png" class="screenshot" alt="forge new prompt asking 'describe your service' with plain-English SQS/Kafka/RDS description">
+					</section>
+
+					<section>
+						<h3>The architect asks<br>until it's unambiguous.</h3>
+						<img src="images/forge-refine-spec.png" class="screenshot" alt="Forge refining spec: clarifying questions about deduplication key, retention window, throughput">
+					</section>
+
+					<section>
+						<h3>Six stages. Six agents.</h3>
+						<p class="smaller">Architect &rarr; Implementer &rarr; Infra &rarr; CI/CD &rarr; Quality &rarr; Docs</p>
+						<img src="images/forge-pipeline-running.png" class="screenshot" alt="Forge pipeline running mid-flight: architect/implementer/infra DONE, cicd RUNNING">
+					</section>
+
+					<section>
+						<h3>Direct Anthropic API.</h3>
+						<p class="punchline">NOT the Claude Code subscription.</p>
+					</section>
+				</section>
+
+				<!-- Architectural Choices -->
+				<section>
+					<section>
+						<h3>1. The CLI is the control plane.</h3>
+						<p class="punchline">Your laptop IS the orchestrator.</p>
+					</section>
+
+					<section>
+						<h3>2. Schema-validated handoffs.</h3>
+						<p class="punchline">The CLI ships its own contracts.</p>
+					</section>
+
+					<section>
+						<h3>3. Self-healing is its own agent.</h3>
+						<p class="punchline">Recovery is agentic too.</p>
+					</section>
+
+					<section>
+						<h4>Self-healing in action</h4>
+						<img src="images/forge-output-fixer.png" class="screenshot" alt="Forge architect stage in FIXING state: schema validation failed, output-fixer engaged to repair malformed output">
+						<p class="small muted">architect &middot; <span class="highlight">FIXING</span> &middot; output-fixer engaged</p>
+					</section>
+
+					<section>
+						<h3>4. Patterns baked in.</h3>
+						<p class="smaller muted">Killed <code>pattern-judge</code>. Used examples.</p>
+						<p class="punchline">Fewer moving parts.</p>
+					</section>
+
+					<section>
+						<h3>5. Wiring is testable.</h3>
+						<p><code>--dry-run</code></p>
+						<p class="punchline">Scaffolding has its own test suite.</p>
+					</section>
+
+					<section>
+						<h3>6. Token usage is visible.</h3>
+						<p class="smaller muted">Per stage. Per chunk. Real time.</p>
+					</section>
+				</section>
+
+				<!-- The General Lesson -->
+				<section>
+					<section>
+						<h3>No platform required.</h3>
+						<ul class="tight fragment">
+							<li>Control plane</li>
+							<li>Contracts</li>
+							<li>Recovery</li>
+						</ul>
+					</section>
+				</section>
+
+				<!-- Lessons -->
+				<section>
+					<section>
+						<h3>The factory is itself a system.</h3>
+						<p class="punchline">Same discipline as production.</p>
+					</section>
+
+					<section>
+						<h2>Use expensive intelligence<br>to build contracts.</h2>
+						<h3 class="highlight">Use cheap intelligence<br>to honor them.</h3>
+						<p class="smaller muted">Forge: built with Opus (Claude Max, 2.5h).<br>Runs on direct API. Downshifts to Haiku.</p>
+					</section>
+
+				</section>
+
+				<!-- Economics -->
+				<section>
+					<section>
+						<h2 class="highlight">Subsidies are ending.</h2>
+					</section>
+
+					<section>
+						<h3>Copilot &rarr; usage-based</h3>
+						<p class="punchline">June 1, 2026</p>
+						<p class="smaller muted">Token-metered. Monthly credits. Overage billed.</p>
+					</section>
+
+					<section>
+						<h3>Token budget = invoice line item.</h3>
+						<p class="smaller muted">The invoice arrives in 30 days.</p>
+					</section>
+
+					<section>
+						<h3>What this means</h3>
+						<ul class="tight">
+							<li class="fragment">Monitor your usage.</li>
+							<li class="fragment">Cost per unit of work is a metric.</li>
+							<li class="fragment">The factory is the survival strategy.</li>
+						</ul>
+					</section>
+
+					<section>
+						<h4><code>sniffly</code>: <code>top</code> for tokens</h4>
+						<img src="images/sniffly-dashboard.png" class="screenshot" alt="sniffly dashboard showing 250.4K input / 4.2M output tokens and $1203.71 in direct API cost over 16 days">
+					</section>
+
+					<section>
+						<h2>Be constrained by your budget</h2>
+						<p class="punchline">Not by hourly rate limits.</p>
+					</section>
+				</section>
+
+				<!-- Closing Quotes -->
+        <section>
+          <blockquote>
+            "Building software still demands discipline, but the discipline shows up more in the scaffolding than the code."
+          </blockquote>
+          <p class="small muted">OpenAI, Harness Engineering</p>
+        </section>
+
+				<!-- References -->
+				<section>
+					<h3>References</h3>
+					<ul class="small" style="text-align: left;">
+						<li><a href="https://openai.com/index/harness-engineering/">OpenAI, Harness Engineering</a></li>
+						<li><a href="https://boristane.com/blog/the-software-development-lifecycle-is-dead/">The SDLC is Dead</a></li>
+						<li><a href="https://piechowski.io/post/codebase-drag-audit/">Codebase Drag Audit</a></li>
+						<li><a href="https://www.latent.space/p/reviews-dead">Code Reviews Are Dead</a></li>
+						<li><a href="https://factory.strongdm.ai/">StrongDM AI Factory</a></li>
+						<li><a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/">Copilot usage-based billing</a></li>
+						<li><a href="https://github.com/chiphuyen/sniffly">sniffly</a></li>
+					</ul>
+				</section>
+
+				<!-- Thanks -->
+				<section>
+					<h2>Thanks.</h2>
+					<p class="smaller muted">Mark Ferree &middot; Stanford WebCamp 2026</p>
+				</section>
+
+			</div>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				slideNumber: 'c/t',
+				transition: 'slide',
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+			});
+		</script>
+	</body>
+</html>
